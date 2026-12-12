@@ -1,42 +1,79 @@
-1. Create Catalog -
-• retail_sales_pipeline
+Retail Sales Data Pipeline | Databricks
+Project Overwire:
+An end-to-end Retail Sales Data Engineering Project built using Databricks, PySpark, and Delta Lake.
+The project implemenets a Medallion Architecture to ingest, clean, transform, and aggregate retail sales
+data into analytics Gold-layer table.
 
-2. Ingest Dataset  -
-• Catalog > Schema: default > Create Volume: retail_sales_volumr > Upload Dataset: retail sales data.csv
+Technology Used
+Databricks
+Apache Spark / PySpark
+Python
+Delta Lake
+Unity Catalog
+Databricks Workflows (Jobs)
 
-3. Configuration -
-• Use Catalog
-• Use Schema
-• Use Volume
+Project Architecture
+Retail Sales CSV
+       v
+   Data Ingestion
+       v
+   Bronze Layer
+       v
+   Silver Layer
+       v
+    Gold Layer
+       v
+ Business Analytics
 
-4. Bronze Layer -
-• Read & Display Dataset
-• Ingest Timestamp
-• Add Source Information
-• Check Schema
-• Data Count
-• Load Bronze Delta Table
+Project Implementation
+Phase 1: Catalog and Data Ingestion
+Created Unity Catalog: retail_sales_pipeline.
+Used the default schema.
+Created Volume: retail_sales_volume.
+Uploaded the retail sales CSV dataset.
+Configured Catalog, Schema, and Volume for data access.
 
-5. Silver Layer -
-• Read Bronze Delta Table
-• Handling Missing Values
-• De-Duplication
-• Filtering Invalid Records
-• Standardize Data Types
-• Standardize Text
-• Create Derived Columns
-• Load Silver Delta Table
+Phase 2: Bronze Layer – Raw Data Ingestion
+Read and displayed the source dataset.
+Added ingestion timestamp.
+Added source file information.
+Validated schema and record count.
+Loaded the data into a Bronze Delta table.
 
-6. Gold Layer -
-• Read Silver Delta Table
-• Sales by Region
-• Sales bt Category
-• Sales by Segment
-• Sales by Country
-• Monthly Sales Trends
-• Top 10 Products by Sales
-• Profit by Region
-• Ranking Products by Sales
+Phase 3: Silver Layer – Data Cleaning and Transformation
+Read data from the Bronze Delta table.
+Handled missing values.
+Removed duplicate records.
+Filtered invalid records.
+Standardized data types and text values.
+Created derived columns.
+Loaded cleaned data into a Silver Delta table.
 
-7. Job Scheduling -
-• Jobs & Pipeline > Create Job > Rename the Job > Name the Task > Schedule Accordingly > Run the Job
+Phase 4: Gold Layer – Business Aggregations
+Created analytical datasets for:
+Sales by Region
+Sales by Category
+Sales by Segment
+Sales by Country
+Monthly Sales Trends
+Top 10 Products by Sales
+Profit by Region
+Product Ranking by Sales
+
+Phase 5: Job Scheduling and Orchestration
+Created a Databricks Job.
+Configured job and task names.
+Set up the execution schedule.
+Executed the pipeline through Databricks Jobs.
+
+Final Project Flow
+Retail Sales CSV → Bronze → Silver → Gold → Business Analytics
+
+Expected Outcome
+
+A structured retail sales data pipeline that transforms raw sales data into clean, reliable,
+and aggregated datasets for business intelligence and analytical reporting.
+
+
+The project demonstrates practical implementation of data ingestion, Medallion Architecture, 
+PySpark transformations, Delta Lake tables, data quality operations, and workflow orchestration.
